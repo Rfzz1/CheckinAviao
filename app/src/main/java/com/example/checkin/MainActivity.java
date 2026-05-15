@@ -2,7 +2,6 @@ package com.example.checkin;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.EditText;
 import android.widget.Toast;
@@ -12,9 +11,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
-
-import com.google.firebase.FirebaseApp;
-import com.google.firebase.auth.FirebaseAuth;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -36,20 +32,25 @@ public class MainActivity extends AppCompatActivity {
         Button cadastroButton = findViewById(R.id.button);
         Button loginButton = findViewById(R.id.button2);
 
-        String email = emailEditText.getText().toString();
-        String password = passwordEditText.getText().toString();
-
         cadastroButton.setOnClickListener(v -> {
 
-            authManager.cadastrar(email,password, new AuthCallback() {
-                @Override
-                public void onSucces() {
+            String email = emailEditText.getText().toString();
+            String password = passwordEditText.getText().toString();
 
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Preencha todos os campos", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            authManager.cadastrar(email,password, new DatabaseCallback() {
+                @Override
+                public void onSuccess() {
+                    Toast.makeText(MainActivity.this, "Cadastro realizado com sucesso!", Toast.LENGTH_SHORT).show();
                 }
 
                 @Override
                 public void onError(String erro) {
-
+                    Toast.makeText(MainActivity.this, "Erro ao realizar cadastro: " + erro, Toast.LENGTH_SHORT).show();
                 }
             });
 
@@ -58,6 +59,28 @@ public class MainActivity extends AppCompatActivity {
         });
 
         loginButton.setOnClickListener(v -> {
+
+            String email = emailEditText.getText().toString();
+            String password = passwordEditText.getText().toString();
+
+            if (email.isEmpty() || password.isEmpty()) {
+                Toast.makeText(this, "Preencha todos os campos", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            authManager.login(email, password, new DatabaseCallback(){
+
+                @Override
+                public void onSuccess() {
+                    Toast.makeText(MainActivity.this, "Login realizado com sucesso!", Toast.LENGTH_SHORT).show();
+                }
+
+                @Override
+                public void onError(String erro) {
+                    Toast.makeText(MainActivity.this, "Erro ao realizar login: " + erro, Toast.LENGTH_SHORT).show();
+                }
+            });
+
 
             Intent intent = new Intent(MainActivity.this, ViagensActivity.class);
             startActivity(intent);

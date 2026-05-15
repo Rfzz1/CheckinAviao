@@ -1,7 +1,7 @@
 package com.example.checkin;
 
-public interface AuthCallback {
+public interface DatabaseCallback {
 
-    void onSucces();
+    void onSuccess();
     void onError(String erro);
 }
