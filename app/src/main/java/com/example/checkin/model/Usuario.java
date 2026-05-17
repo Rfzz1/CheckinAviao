@@ -4,9 +4,6 @@ public class Usuario {
 
     private String email;
 
-    public Usuario() {
-    }
-
     public Usuario(
             String email) {
 

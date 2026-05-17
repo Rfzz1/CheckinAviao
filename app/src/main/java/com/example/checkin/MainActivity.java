@@ -46,6 +46,8 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void onSuccess() {
                     Toast.makeText(MainActivity.this, "Cadastro realizado com sucesso!", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(MainActivity.this, ViagensActivity.class);
+                    startActivity(intent);
                 }
 
                 @Override
@@ -54,8 +56,6 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
 
-           Intent intent = new Intent(MainActivity.this, ViagensActivity.class);
-           startActivity(intent);
         });
 
         loginButton.setOnClickListener(v -> {
@@ -73,6 +73,8 @@ public class MainActivity extends AppCompatActivity {
                 @Override
                 public void onSuccess() {
                     Toast.makeText(MainActivity.this, "Login realizado com sucesso!", Toast.LENGTH_SHORT).show();
+                    Intent intent = new Intent(MainActivity.this, ViagensActivity.class);
+                    startActivity(intent);
                 }
 
                 @Override
@@ -81,9 +83,6 @@ public class MainActivity extends AppCompatActivity {
                 }
             });
 
-
-            Intent intent = new Intent(MainActivity.this, ViagensActivity.class);
-            startActivity(intent);
         });
 
     }

@@ -12,6 +12,12 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Checkin">
         <activity
+            android:name=".ConfirmarReservaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".SelectAssento"
+            android:exported="false" />
+        <activity
             android:name=".ViagensActivity"
             android:exported="false" />
         <activity
